@@ -1,12 +1,13 @@
 import express from 'express';
 import {addProduce, deleteProduce, getAllProduce, updateProduce} from '../controller/produceController.ts';
 import roles from '../config/roles_list.ts';
+import verifyRoles from '../Middleware/verifyRoles.ts';
 const router = express.Router();
 
 router.route('/')
     .get(getAllProduce)
-    .post(addProduce)
-    .put(updateProduce)
-    .delete(deleteProduce)
+    .post(verifyRoles(roles.Admin), addProduce)
+    .put(verifyRoles(roles.Admin), updateProduce)
+    .delete(verifyRoles(roles.Admin), deleteProduce)
 
 export default router;
