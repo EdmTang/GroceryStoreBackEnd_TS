@@ -1,8 +1,9 @@
 import User from '../data/User.ts';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import type {Request, Response} from 'express';
 
-export const handleLogin = async (req: any, res: any) => {
+export const handleLogin = async (req: Request, res: Response) => {
   const { user, pwd } = req.body;
 
   if (!user || !pwd) return res.status(400).json({ 'message': 'Username and password are required.' });

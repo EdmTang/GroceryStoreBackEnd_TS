@@ -1,5 +1,8 @@
+import type { Request, Response, NextFunction } from 'express';
+import type { CustomRequest } from '../config/CustomReq.ts';
+
 const verifyRoles = (...roles: number[]) => {
-    return (req: any, res: any, next: any) => {
+    return (req: CustomRequest, res: Response, next: NextFunction) => {
         if (!req?.roles) return res.sendStatus(401);
         const rolesArray = [...roles];
         console.log(rolesArray)

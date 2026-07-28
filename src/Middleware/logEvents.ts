@@ -4,6 +4,8 @@ import {v4 as uuid} from 'uuid';
 import fs from 'fs';
 import fsPromises from 'fs/promises';
 import path from 'path';
+import type {Request, Response, NextFunction} from 'express';
+
 
 const logEvents = async (message: string, logFileName: string) => {
   const dateTime = `${format(new Date(), 'yyyy-MM-dd\tHH:mm:ss')}`;
@@ -23,7 +25,7 @@ const logEvents = async (message: string, logFileName: string) => {
   }
 }
 
-export const logger = (req: any, res: any, next: any) => {
+export const logger = (req: Request, res: Response, next: NextFunction) => {
   // logEvents(`${req.method}\t${req.headers.origin}\t${req.url}`, 'reqLog.log');
   console.log(`${req.method} ${req.path}`);
   next();

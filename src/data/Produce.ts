@@ -6,8 +6,8 @@ const produceSchema = new Schema({
         type: String, 
         required: true 
     },
-  price: { type: Number, default: 0 },
-  stock: { type: String, default: 0 }
+    price: { type: Number, default: 0 },
+    stock: { type: String, default: 0 }
 });
 
 export default mongoose.model('Produce', produceSchema);

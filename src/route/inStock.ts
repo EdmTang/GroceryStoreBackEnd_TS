@@ -6,7 +6,7 @@ const router = express.Router();
 
 router.route('/')
     .get(getAllProduce)
-    .post(verifyRoles(roles.Admin), addProduce)
+    .post(verifyRoles(roles.Admin, roles.Editor), addProduce)
     .put(verifyRoles(roles.Admin), updateProduce)
     .delete(verifyRoles(roles.Admin), deleteProduce)
 
