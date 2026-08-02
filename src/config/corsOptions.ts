@@ -1,7 +1,8 @@
 import whiteList from '../config/whiteList.ts';
+import type { CorsOptions } from 'cors';
 
-const corsOptions = {
-  origin: (origin: string | undefined, callback: (err: Error | null, allow?: boolean) => void) => {
+const corsOptions: CorsOptions = {
+  origin: (origin, callback) => {
     if (!origin || whiteList.indexOf(origin) !== -1) {
       callback(null, true);
     } else {

@@ -7,7 +7,7 @@ const router = express.Router();
 router.route('/')
     .get(getAllProduce)
     .post(verifyRoles(roles.Admin, roles.Editor), addProduce)
-    .put(verifyRoles(roles.Admin), updateProduce)
-    .delete(verifyRoles(roles.Admin), deleteProduce)
+    .put(verifyRoles(roles.Admin, roles.Editor), updateProduce)
+    .delete(verifyRoles(roles.Admin, roles.Editor), deleteProduce)
 
 export default router;

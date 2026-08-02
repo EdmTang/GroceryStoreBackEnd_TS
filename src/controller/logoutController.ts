@@ -1,7 +1,7 @@
 import User from '../data/User.ts';
-import type {Request, Response} from 'express';
+import type { RequestHandler } from 'express';
 
-const handleLogout = async (req: Request, res: Response) => {
+const handleLogout: RequestHandler = async (req, res) => {
     const cookies = req.cookies;
     if (!cookies?.jwt) return res.sendStatus(204);
     const refreshToken = cookies.jwt;

@@ -9,10 +9,12 @@ import { logger } from './Middleware/logEvents.ts';
 import type { Request, Response } from 'express'; // Explicit type import
 import { connectDB } from './config/dbConn.ts';
 import { getAllProduce } from './controller/produceController.ts';
+import tokenRefresh from './route/refresh.ts';
 import login from './route/auth.ts';
 import logout from './route/logout.ts';
 import manipulateInventory from './route/inStock.ts';
 import verifyJWT from './Middleware/verifyJWT.ts';
+import register from './route/register.ts';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -32,8 +34,10 @@ app.use(cookieParser())
 
 app.use('/inventory', getAllProduce);
 
+app.use('/register', register);
 app.use('/auth', login);
 app.use('/logout', logout);
+app.use('/refresh', tokenRefresh);
 
 app.use(verifyJWT);
 

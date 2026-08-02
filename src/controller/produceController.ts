@@ -1,7 +1,7 @@
 import Produce from '../data/Produce.ts';
-import type {Request, Response} from 'express';
+import type { RequestHandler } from 'express';
 
-const getAllProduce = async (req: Request, res: Response) => {
+const getAllProduce: RequestHandler = async (req, res) => {
   try {
     const produce = await Produce.find();
     res.json(produce);
@@ -10,7 +10,7 @@ const getAllProduce = async (req: Request, res: Response) => {
   }
 };
 
-const addProduce = async (req: Request, res: Response) => {
+const addProduce: RequestHandler = async (req, res) => {
   if (!req?.body?.name) {
     return res.status(400).json({ 'message': 'Name is required.' });
   }
@@ -34,7 +34,7 @@ const addProduce = async (req: Request, res: Response) => {
   }
 }
 
-const updateProduce = async (req: Request, res: Response) => {
+const updateProduce: RequestHandler = async (req, res) => {
   if (!req?.body?.id) {
     return res.status(400).json({ 'message': 'ID parameter is required.' });
   }
@@ -50,7 +50,7 @@ const updateProduce = async (req: Request, res: Response) => {
   res.json(result);
 }
 
-const deleteProduce = async (req: Request, res: Response) => {
+const deleteProduce: RequestHandler = async (req, res) => {
   if (!req?.body?.name) return res.status(400).json({ 'message': 'Name parameter is required.' });
   const item = await Produce.findOne({ name: req.body.name.toLowerCase() }).exec();
   if(!item) {

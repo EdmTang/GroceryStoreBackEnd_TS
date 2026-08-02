@@ -1,7 +1,7 @@
 import whiteList from '../config/whiteList.ts';
-import type {Request, Response, NextFunction} from 'express';
+import type { RequestHandler } from 'express';
 
-const credentials = (req: Request, res: Response, next: NextFunction) => {
+const credentials: RequestHandler = (req, res, next) => {
       const origin = req.headers.origin;
     if (origin && whiteList.includes(origin)) {
       res.header('Access-Control-Allow-Credentials', 'true');

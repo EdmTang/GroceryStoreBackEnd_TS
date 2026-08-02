@@ -1,9 +1,9 @@
 import User from '../data/User.ts';
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
-import type {Request, Response} from 'express';
+import type { RequestHandler } from 'express';
 
-export const handleLogin = async (req: Request, res: Response) => {
+const handleLogin: RequestHandler = async (req, res) => {
   const { user, pwd } = req.body;
 
   if (!user || !pwd) return res.status(400).json({ 'message': 'Username and password are required.' });
@@ -23,7 +23,7 @@ export const handleLogin = async (req: Request, res: Response) => {
       }
     },
     process.env.ACCESS_TOKEN_SECRET as string,
-    { expiresIn: '5m' }
+    { expiresIn: '30m' }
   );
   const refreshToken = jwt.sign(
     { "username": foundUser.username },
