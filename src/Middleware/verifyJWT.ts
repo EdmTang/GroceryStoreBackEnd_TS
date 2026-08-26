@@ -14,8 +14,12 @@ const verifyJWT: RequestHandler = (req: CustomRequest, res, next) => {
         process.env.ACCESS_TOKEN_SECRET as string, 
         (err: VerifyErrors | null, decoded: any) => {
             const payload = decoded as CustomJwtPayload;
-
-            if (err) return res.status(401).json({ 'message': 'Unauthorized to add' });
+            if (err) { 
+                if (err.name === 'TokenExpiredError') {
+                    return res.status(401).json({ message: 'Access token expired', code: 'TOKEN_EXPIRED' });
+                }
+                return res.status(401).json({ 'message': 'Unauthorized to add' })
+            }
             req.user = payload.UserInfo.username;
             req.roles = payload.UserInfo.roles;
             next();

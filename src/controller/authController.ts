@@ -23,7 +23,7 @@ const handleLogin: RequestHandler = async (req, res) => {
       }
     },
     process.env.ACCESS_TOKEN_SECRET as string,
-    { expiresIn: '30m' }
+    { expiresIn: '1m' }
   );
   const refreshToken = jwt.sign(
     { "username": foundUser.username },

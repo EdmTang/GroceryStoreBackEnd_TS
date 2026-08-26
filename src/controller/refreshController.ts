@@ -9,7 +9,7 @@ export const handleRefreshToken: RequestHandler = async (req, res) => {
     if(!cookie?.jwt) return res.status(401).json({ 'message': 'No Cookie Found'})
     const refreshToken = cookie.jwt;
     const foundUser = await User.findOne({ refreshToken }).exec();
-    if(!foundUser) return res.sendStatus(403);
+    if(!foundUser) return res.sendStatus(401);
 
     jwt.verify(
         refreshToken,
@@ -27,7 +27,7 @@ export const handleRefreshToken: RequestHandler = async (req, res) => {
                     } 
                 },
                 process.env.ACCESS_TOKEN_SECRET as string,
-                { expiresIn: '30m' }
+                { expiresIn: '1m' }
             );
             console.log(accessToken);
             res.json({ accessToken });
